@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohd Shariq | Data Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Mohd Shariq, a fresher Data Analyst skilled in Python, SQL, pandas, scikit-learn, PostgreSQL, MySQL, FastAPI, and real-time data pipelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef4ff;
+      --text: #111827;
+      --muted: #5b6475;
+      --line: #dfe5ef;
+      --primary: #2557d6;
+      --primary-dark: #183d9a;
+      --accent: #17a2a4;
+      --shadow: 0 24px 70px rgba(17, 24, 39, 0.11);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(37, 87, 214, 0.16), transparent 30%),
+        radial-gradient(circle at 86% 4%, rgba(23, 162, 164, 0.15), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    .page {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 248, 252, 0.78);
+      border-bottom: 1px solid rgba(223, 229, 239, 0.75);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(37, 87, 214, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(310px, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 68px 0 42px;
+    }
+
+    .hero-copy,
+    .profile-card,
+    .section-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(223, 229, 239, 0.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-copy {
+      padding: clamp(30px, 5vw, 54px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border-radius: 999px;
+      background: rgba(37, 87, 214, 0.08);
+      right: -70px;
+      bottom: -90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(2.45rem, 6vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.075em;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      max-width: 710px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(37, 87, 214, 0.28);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .profile-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .portrait-wrap {
+      background: linear-gradient(135deg, rgba(37, 87, 214, 0.13), rgba(23, 162, 164, 0.12));
+      border-radius: 24px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 4px solid #fff;
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.14);
+    }
+
+    .profile-card h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+
+    .role { color: var(--primary); font-weight: 800; margin-bottom: 18px; }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0 0 20px;
+      list-style: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .contact-list a:hover { color: var(--primary); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      padding: 14px 10px;
+      border-radius: 16px;
+      background: #f4f7fc;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--primary-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    section { padding: 28px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin-bottom: 0;
+    }
+
+    .section-card { padding: clamp(22px, 3vw, 32px); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .about-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: #fff;
+    }
+
+    .about-card h3,
+    .skill-group h3,
+    .timeline-item h3 {
+      letter-spacing: -0.035em;
+      margin-bottom: 8px;
+    }
+
+    .about-card p { color: var(--muted); margin-bottom: 0; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: #f4f7fc;
+      border: 1px solid #e4ebf6;
+      color: #2f3a4c;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 22px 58px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 25px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 8px rgba(37, 87, 214, 0.12);
+    }
+
+    .timeline-item p { color: var(--muted); margin: 0; }
+
+    .project-empty {
+      border: 1px dashed #b9c5d8;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      background: linear-gradient(135deg, rgba(37, 87, 214, 0.06), rgba(23, 162, 164, 0.06));
+    }
+
+    .project-empty h3 { margin-bottom: 8px; }
+    .project-empty p { color: var(--muted); margin-bottom: 0; }
+
+    .footer {
+      padding: 34px 0 54px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 38px; }
+      .profile-card { max-width: 520px; }
+      .about-grid, .skills-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .page, .nav-inner { width: min(100% - 22px, var(--max)); }
+      .hero-copy, .profile-card, .section-card { border-radius: 22px; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .cta-row .btn { width: 100%; }
+      .timeline-item { padding-left: 22px; }
+      .timeline-item::before { display: none; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .nav { position: static; }
+      .btn { border: 1px solid #999; }
+      .hero-copy, .profile-card, .section-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Mohd Shariq portfolio home">
+        <span class="brand-mark">MS</span>
+        <span>Mohd Shariq</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="page">
+    <section class="hero" aria-label="Hero section">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Fresher Data Analyst</div>
+        <h1>Turning raw data into <span class="gradient-text">clear insights</span>.</h1>
+        <p class="hero-subtitle">
+          I am Mohd Shariq, an aspiring Data Analyst building a strong foundation in Python, SQL, databases, and machine learning libraries. I enjoy solving data problems, optimizing queries, and creating practical data-driven workflows.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://innovit-candidate-documents.s3.ap-south-1.amazonaws.com/resumes/e8f557d0a6814484ad00102654fffd73-MohdShariq_DA_.pdf" target="_blank" rel="noopener">View Resume</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/mohdshariq05" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a class="btn btn-secondary" href="mailto:mshariq824@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div>
+          <div class="portrait-wrap">
+            <img class="portrait" src="https://innovit-candidate-documents.s3.ap-south-1.amazonaws.com/profile-pics/f60a653cb57f4061b07e016899dff7f2-mp.jpeg" alt="Portrait of Mohd Shariq" />
+          </div>
+          <h2>Mohd Shariq</h2>
+          <p class="role">Data Analyst</p>
+          <ul class="contact-list" id="contact">
+            <li><a href="mailto:mshariq824@gmail.com">mshariq824@gmail.com</a></li>
+            <li><a href="tel:+918864980972">+91 88649 80972</a></li>
+            <li><a href="https://www.linkedin.com/in/mohdshariq05" target="_blank" rel="noopener">linkedin.com/in/mohdshariq05</a></li>
+          </ul>
+        </div>
+        <div class="stat-grid" aria-label="Portfolio stats">
+          <div class="stat"><strong>8+</strong><span>Core Tools</span></div>
+          <div class="stat"><strong>2</strong><span>Databases</span></div>
+          <div class="stat"><strong>1</strong><span>Career Goal</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">About</p>
+          <h2 class="section-title">Analytical, practical, and eager to learn.</h2>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Profile Summary</h3>
+            <p>
+              Fresher Data Analyst with hands-on familiarity in Python, SQL, data libraries, relational databases, REST APIs, and development tools. Interested in building reliable analysis workflows and transforming data into useful business context.
+            </p>
+          </article>
+          <article class="about-card">
+            <h3>What I Bring</h3>
+            <p>
+              A problem-solving mindset, comfort with technical tools, and a foundation across data collection, querying, transformation, basic machine learning, API development, and data pipeline concepts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Technical Skills</p>
+          <h2 class="section-title">Data stack and tools.</h2>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>Languages</h3>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Java</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Data & ML</h3>
+            <div class="chips">
+              <span class="chip">NumPy</span>
+              <span class="chip">pandas</span>
+              <span class="chip">scikit-learn</span>
+              <span class="chip">yfinance</span>
+              <span class="chip">FastAPI</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Databases</h3>
+            <div class="chips">
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">PostGIS</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Tools & Platforms</h3>
+            <div class="chips">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Google Colab</span>
+              <span class="chip">VS Code</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Learning Focus</p>
+          <h2 class="section-title">Areas of interest.</h2>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3>SQL Query Optimization</h3>
+            <p>Understanding indexing, efficient queries, relational database structures, and performance-focused data retrieval.</p>
+          </article>
+          <article class="timeline-item">
+            <h3>Data Pipelines & Scraping</h3>
+            <p>Exploring real-time data pipelines, data scraping workflows, caching, and REST API based data movement.</p>
+          </article>
+          <article class="timeline-item">
+            <h3>Analytics with Python</h3>
+            <p>Using Python libraries such as NumPy, pandas, scikit-learn, and yfinance to clean, analyze, and model data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Projects</p>
+          <h2 class="section-title">Work samples.</h2>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="project-empty">
+          <h3>Project details can be added here</h3>
+          <p>
+            No work samples were provided in the candidate data. This section is ready for future dashboards, SQL analysis projects, Python notebooks, API projects, or GitHub case studies.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page">
+      © 2026 Mohd Shariq. Built as a student-fresher Data Analyst portfolio.
+    </div>
+  </footer>
+</body>
+</html>
